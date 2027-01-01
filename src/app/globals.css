@@ -2,57 +2,114 @@
 
 @theme inline {
   --font-sans: "Lexend Variable", system-ui, sans-serif;
-  --color-page: var(--page);
+  --font-display: var(--display), "Lexend Variable", system-ui, sans-serif;
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-action: var(--action);
-  --color-on-action: var(--on-action);
   --color-danger: var(--danger);
-  --color-on-danger: var(--on-danger);
-  /* Yellow is kept for Flip 7, so it always means the same thing. */
-  --color-flip: #ffd23f;
-  --color-navy: #15194a;
-  --color-band: #2b45e8;
+  /* Kept for Flip 7, so it always means the same thing. */
+  --color-flip: var(--tile);
+  /* Text on any bright colour, in every theme. */
+  --color-navy: #1b1450;
 }
 
-:root {
-  color-scheme: light dark;
-  --page: #ffffff;
+/*
+ * One block per theme, chosen in Settings (see lib/theme.ts).
+ * --ink and --muted are for text straight on the scenery. Cards swap in --card-ink and --card-muted.
+ */
+[data-theme="space"] {
+  color-scheme: dark;
+  --display: "Fredoka Variable";
+  --backdrop: #1a1458;
+  --ink: #ffffff;
+  --muted: #d6d0ff;
+  --surface: #33299a;
+  --card-ink: #ffffff;
+  --card-muted: #cfc9ff;
+  --card-edge: #110c40;
+  --line: #6a5fd6;
+  --lead: #4a38c9;
+  --action: #3de0f5;
+  --tile: #ff7a2e;
+  --nav-1: #ff74b4;
+  --nav-2: #9c7bff;
+  --nav-3: #2ed08a;
+  --danger: #ff9db0;
+  --on-danger: #1b1450;
+  --scenery:
+    url("/scenery/space-ground.svg") bottom / 100% 5.5rem no-repeat,
+    url("/scenery/space-planet.svg") left -1rem bottom 6rem / 11rem no-repeat,
+    url("/scenery/space-moon.svg") right -2.5rem top -2.5rem / 9rem no-repeat,
+    url("/scenery/space-stars.svg") top / 24rem repeat, #1a1458;
+}
+
+[data-theme="sky"] {
+  color-scheme: light;
+  --display: "Lilita One";
+  --backdrop: #4cc4ff;
+  --ink: #1b1450;
+  --muted: #2a2360;
   --surface: #ffffff;
-  --ink: #15194a;
-  --muted: #555a85;
-  --line: #d5d8f0;
-  --action: #ff6b4a;
-  --action-edge: #d9482a;
-  --on-action: #15194a;
+  --card-ink: #1b1450;
+  --card-muted: #55507f;
+  --card-edge: #a9cfe6;
+  --line: #cfe3f0;
+  --lead: #fff3c4;
+  --action: #ff8a1f;
+  --tile: #ff5470;
+  --nav-1: #b79bff;
+  --nav-2: #ff8a1f;
+  --nav-3: #12b5a6;
   --danger: #b3122f;
   --on-danger: #ffffff;
-  /* How much of a player's colour shows in their progress bar. */
-  --fill: 30%;
+  --scenery:
+    url("/scenery/sky-hills.svg") bottom / 100% 15rem no-repeat,
+    url("/scenery/sky-clouds.svg") top / 24rem repeat-x, linear-gradient(#4cc4ff, #a5e4ff);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #111746;
-    --surface: #232c74;
-    --ink: #ffffff;
-    --muted: #c3c9f2;
-    --line: #4a55a8;
-    --action: #ff7a5c;
-    --action-edge: #c4472d;
-    --danger: #ff8a9c;
-    --on-danger: #15194a;
-    --fill: 32%;
-  }
+[data-theme="show"] {
+  color-scheme: light;
+  --display: "Titan One";
+  --backdrop: #4b1fb5;
+  --ink: #ffffff;
+  --muted: #e3d8ff;
+  --surface: #ffffff;
+  --card-ink: #1b1450;
+  --card-muted: #574c80;
+  --card-edge: #b9a4f0;
+  --line: #d8ccf8;
+  --action: #2ee6a0;
+  --tile: #ff3f8e;
+  --nav-1: #36a2ff;
+  --nav-2: #ff6650;
+  --nav-3: #2ed08a;
+  --danger: #b3122f;
+  --on-danger: #ffffff;
+  --scenery:
+    url("/scenery/show-shapes.svg") bottom / 24rem no-repeat,
+    repeating-conic-gradient(from 0deg at 50% 36%, #5a2bcb 0 30deg, #4b1fb5 0 60deg);
 }
 
 @layer base {
+  /* Seen only when the page is pulled past its end. */
+  html {
+    background: var(--backdrop);
+  }
+  /* Fixed behind everything. A fixed background image on body itself doesn't work on iPhones. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--scenery);
+  }
   body {
-    background: var(--page);
     color: var(--ink);
     font-variant-numeric: tabular-nums;
+    /* The display fonts come in one weight, so never fake a bolder one. */
+    font-synthesis-weight: none;
     -webkit-tap-highlight-color: transparent;
   }
   h1, h2 {
@@ -68,22 +125,46 @@
     outline: 3px solid var(--ink);
     outline-offset: 2px;
   }
-  header :focus-visible {
-    outline-color: #ffffff;
-  }
 }
 
 @layer components {
+  .scenery {
+    background: var(--scenery);
+  }
+  .font-display {
+    font-weight: 700;
+  }
+  .card {
+    --ink: var(--card-ink);
+    --muted: var(--card-muted);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 4px 0 var(--card-edge);
+  }
+  /* A bright block with a solid bottom edge, like a game piece. Set --block to its colour. */
+  .block-3d {
+    border-radius: 1.25rem;
+    background: var(--block);
+    color: var(--color-navy);
+    box-shadow: 0 5px 0 color-mix(in oklab, var(--block), #000 35%);
+  }
+  a.block-3d:active, button.block-3d:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 color-mix(in oklab, var(--block), #000 35%);
+  }
   .btn {
     display: inline-flex;
     min-height: 3rem;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.875rem;
+    border-radius: 1rem;
     padding: 0.5rem 1.25rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
     text-align: center;
+    color: var(--color-navy);
   }
   .btn:active:not(:disabled) {
     transform: scale(0.97);
@@ -91,26 +172,25 @@
   .btn-primary {
     min-height: 3.75rem;
     background: var(--action);
-    color: var(--on-action);
     font-size: 1.25rem;
-    box-shadow: 0 4px 0 var(--action-edge);
+    box-shadow: 0 4px 0 color-mix(in oklab, var(--action), #000 35%);
   }
   .btn-primary:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--action-edge);
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--action), #000 35%);
   }
   .btn-primary:disabled {
     box-shadow: none;
     background: var(--line);
-    color: var(--ink);
+    color: var(--card-ink);
   }
   .btn-quiet {
     border: 2px solid var(--line);
     background: var(--surface);
-    color: var(--ink);
+    color: var(--card-ink);
   }
   .btn-quiet:hover:not(:disabled) {
-    border-color: var(--ink);
+    border-color: var(--card-ink);
   }
   .btn-danger {
     background: var(--danger);
@@ -123,26 +203,132 @@
     border: 2px solid var(--line);
     border-radius: 0.875rem;
     background: var(--surface);
+    color: var(--card-ink);
     padding: 0.5rem 1rem;
     font-size: 1.125rem;
   }
+  /* White letters with a thick dark outline, like a game logo. */
+  .logo {
+    color: #ffffff;
+    -webkit-text-stroke: 0.14em var(--color-navy);
+    paint-order: stroke fill;
+  }
+}
+
+/*
+ * The scoreboard. Each player is a lane holding the same parts, which each theme arranges its own way.
+ * --progress runs from 0 to 1 and --player is the player's colour.
+ */
+@layer components {
+  .lane {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.625rem 1rem 0.75rem;
+  }
+  .lane .avatar {
+    width: 3rem;
+    height: 3rem;
+  }
+  .lane-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
   .race-fill {
-    background: color-mix(in oklab, var(--player) var(--fill), var(--surface));
+    display: block;
+    height: 100%;
+    background: var(--player);
+    transform: scaleX(var(--progress));
     transform-origin: left;
   }
-  /* Only the leader gets a full-colour row, so the eye goes there first. */
-  .race-leading {
-    border-color: var(--player);
-    background: color-mix(in oklab, var(--player) 55%, #ffffff);
-    color: var(--color-navy);
+  .lane-flag {
+    display: none;
   }
-  .race-leading .race-fill {
-    background: var(--player);
+
+  /* Space race: the character travels along a track to the flag. */
+  [data-theme="space"] .lane-leading {
+    background: var(--lead);
+  }
+  [data-theme="space"] .lane-name {
+    grid-column: 1 / 3;
+  }
+  [data-theme="space"] .lane .avatar {
+    --track: calc(100% - 4.75rem);
+    position: relative;
+    left: calc(var(--track) * var(--progress));
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  [data-theme="space"] .lane-bar {
+    position: relative;
+    margin-right: 4.75rem;
+    height: 0.5rem;
+  }
+  [data-theme="space"] .lane-bar::before {
+    content: "";
+    position: absolute;
+    inset: 2px -2.75rem auto 0;
+    border-top: 4px dotted #9c90f0;
+  }
+  [data-theme="space"] .race-fill {
+    position: relative;
+    border-radius: 0.25rem;
+  }
+  [data-theme="space"] .lane-flag {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+    height: 2.25rem;
+  }
+
+  /* Sky world: a chunky progress bar under each name. */
+  [data-theme="sky"] .lane-leading {
+    background: var(--lead);
+    box-shadow: 0 4px 0 #e0ae1e;
+  }
+  [data-theme="sky"] .lane-bar {
+    margin-top: 0.5rem;
+    height: 1rem;
+    overflow: hidden;
+    border: 3px solid var(--color-navy);
+    border-radius: 0.5rem;
+    background: #e3eef5;
+  }
+
+  /* Game show: the whole block fills up. */
+  [data-theme="show"] .lane {
+    isolation: isolate;
+    min-height: 5.25rem;
+    background: color-mix(in oklab, var(--player) 50%, #ffffff);
+    box-shadow: 0 5px 0 color-mix(in oklab, var(--player) 60%, var(--color-navy));
+  }
+  [data-theme="show"] .lane-leading {
+    min-height: 6.75rem;
+  }
+  [data-theme="show"] .lane-bar {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    grid-area: auto;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  [data-theme="show"] .lane .avatar-body {
+    fill: #ffffff;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .race-fill {
     transition: transform 500ms ease-out;
+  }
+  [data-theme="space"] .lane .avatar {
+    transition: left 500ms ease-out;
   }
 }

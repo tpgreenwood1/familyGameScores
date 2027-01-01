@@ -63,8 +63,8 @@ function ChoosePlayers() {
                 aria-pressed={seat > 0}
                 onClick={() => setChosen(seat ? chosen.filter((id) => id !== p.id) : [...chosen, p.id])}
                 style={seat ? { backgroundColor: p.colour, borderColor: p.colour } : { borderColor: p.colour }}
-                className={`flex min-h-16 w-full items-center gap-3 rounded-2xl border-4 px-3 text-left text-lg font-semibold ${
-                  seat ? "text-navy" : "bg-surface"
+                className={`card flex min-h-16 w-full items-center gap-3 border-4 px-3 text-left font-display text-lg ${
+                  seat ? "text-navy" : ""
                 }`}
               >
                 <span className="min-w-0 flex-1 truncate">{p.name}</span>
@@ -85,7 +85,7 @@ function ChoosePlayers() {
           setChosen((ids) => [...ids, player.id]);
         }}
       />
-      <div className="sticky bottom-0 z-10 mt-auto bg-page pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 z-10 mt-auto pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <button type="button" className="btn btn-primary w-full" disabled={!ready || starting} onClick={start}>
           {ready ? `Start with ${chosen.length} players` : `Choose at least ${minPlayers} players`}
         </button>

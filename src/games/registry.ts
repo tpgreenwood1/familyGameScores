@@ -15,11 +15,8 @@ export type RoundEntryProps<Entry> = {
 
 export type GameDefinition<Entry = unknown> = {
   rules: GameRules<Entry>;
-  tagline: string;
   /** The score players race to. */
   target: number;
-  /** Background of the home tile, dark enough or light enough for navy text. */
-  tileColour: string;
   TileArt: ComponentType;
   RoundEntry: ComponentType<RoundEntryProps<Entry>>;
   /** How a saved score reads in the round-by-round table. */

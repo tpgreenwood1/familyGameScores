@@ -5,9 +5,7 @@ import { TileArt } from "./TileArt";
 
 export const flip7: GameDefinition<Flip7Entry> = {
   rules: flip7Rules,
-  tagline: `First to ${TARGET}, if nobody beats you in the same round`,
   target: TARGET,
-  tileColour: "#FFD23F",
   TileArt,
   RoundEntry,
   describeEntry(entry) {

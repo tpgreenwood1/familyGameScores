@@ -51,7 +51,7 @@ export function RoundScreen({
           else onSave(entries);
         }}
       />
-      {problems.length > 0 && <p role="alert" className="text-center text-danger">{problems.join(" ")}</p>}
+      {problems.length > 0 && <p role="alert" className="card mt-3 p-3 text-center text-danger">{problems.join(" ")}</p>}
     </Screen>
   );
 }

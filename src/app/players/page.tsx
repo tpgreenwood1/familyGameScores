@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AddPlayer } from "@/components/AddPlayer";
+import { Avatar } from "@/components/Avatar";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Loading, Screen } from "@/components/Screen";
 import { repository } from "@/data";
@@ -30,12 +31,12 @@ export default function Players() {
           {players.length === 0 && <p className="text-muted">Players you add are saved for every game.</p>}
           <ul className="flex flex-col gap-3">
             {players.map((p) => (
-              <li key={p.id} className="rounded-2xl border-2 border-line bg-surface p-3">
+              <li key={p.id} className="card p-3">
                 {editingId === p.id ? (
                   <EditPlayer player={p} others={players.filter((o) => o.id !== p.id)} onDone={done} />
                 ) : (
                   <div className="flex items-center gap-3">
-                    <span className="size-10 shrink-0 rounded-full" style={{ backgroundColor: p.colour }} />
+                    <Avatar id={p.id} colour={p.colour} className="size-11" />
                     <span className="min-w-0 flex-1 truncate text-lg font-semibold">{p.name}</span>
                     <button type="button" className="btn btn-quiet" aria-label={`Edit ${p.name}`} onClick={() => setEditingId(p.id)}>
                       Edit
@@ -112,7 +113,7 @@ function EditPlayer({ player, others, onDone }: { player: Player; others: Player
       </fieldset>
       <div className="flex gap-2">
         <button type="button" className="btn btn-quiet text-danger" onClick={() => setRemoving(true)}>Remove</button>
-        <button type="submit" className="btn flex-1 bg-action text-on-action">Save player</button>
+        <button type="submit" className="btn flex-1 bg-action">Save player</button>
       </div>
       {removing && (
         <ConfirmDialog

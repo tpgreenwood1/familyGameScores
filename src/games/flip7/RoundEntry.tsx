@@ -117,8 +117,8 @@ export function RoundEntry({
       </ul>
 
       <div className="flex flex-1 flex-col items-center justify-center" aria-live="polite">
-        <h2 className="max-w-full truncate text-lg font-semibold">{active.name}</h2>
-        <p data-testid="entry-score" className="text-6xl leading-none font-extrabold">
+        <h2 className="max-w-full truncate font-display text-lg">{active.name}</h2>
+        <p data-testid="entry-score" className="font-display text-6xl leading-none">
           {entry ? (entry.bust ? "Bust" : flip7Rules.scoreEntry(entry)) : "–"}
         </p>
         <p className="mt-1 min-h-6 text-center text-muted">
@@ -199,7 +199,7 @@ function Key({ onClick, label, children }: { onClick: () => void; label?: string
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid h-[clamp(2.75rem,8dvh,3.75rem)] place-items-center rounded-xl border-2 border-line bg-surface text-3xl font-semibold hover:bg-line active:bg-line"
+      className="grid h-[clamp(2.75rem,8dvh,3.75rem)] place-items-center card rounded-xl font-display text-3xl hover:bg-line active:bg-line"
     >
       {children}
     </button>

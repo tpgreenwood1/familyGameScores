@@ -26,7 +26,7 @@ export function AddPlayer({ players, onAdded }: { players: Player[]; onAdded: (p
   }
 
   return (
-    <form onSubmit={add}>
+    <form onSubmit={add} className="card p-4">
       <label htmlFor="new-player" className="mb-1 block font-semibold">New player</label>
       <div className="flex gap-2">
         <input

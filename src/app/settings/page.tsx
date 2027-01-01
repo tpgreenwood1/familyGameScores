@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Screen } from "@/components/Screen";
+import { ThemePicker } from "@/components/ThemePicker";
 import { repository } from "@/data";
 import { useInstallPrompt, useIsInstalled } from "@/lib/device";
 
@@ -36,12 +37,14 @@ export default function Settings() {
 
   return (
     <Screen title="Settings" back={{ href: "/", label: "Back to home" }}>
-      <section className="flex flex-col gap-3 rounded-2xl border-2 border-line bg-surface p-4">
-        <h2 className="text-xl font-bold">Backup</h2>
+      <ThemePicker />
+
+      <section className="card flex flex-col gap-3 p-4">
+        <h2 className="font-display text-xl">Backup</h2>
         <p className="text-muted">
           Players and games are saved only on this phone. Export a file to keep a copy or move to another phone.
         </p>
-        <button type="button" className="btn bg-action text-on-action" onClick={exportBackup}>Export backup</button>
+        <button type="button" className="btn bg-action" onClick={exportBackup}>Export backup</button>
         <button type="button" className="btn btn-quiet" onClick={() => fileInput.current?.click()}>Import backup</button>
         <input
           ref={fileInput}
@@ -59,13 +62,13 @@ export default function Settings() {
       </section>
 
       {!installed && (
-        <section id="install" className="flex flex-col gap-3 rounded-2xl border-2 border-line bg-surface p-4">
-          <h2 className="text-xl font-bold">Add to home screen</h2>
+        <section id="install" className="card flex flex-col gap-3 p-4">
+          <h2 className="font-display text-xl">Add to home screen</h2>
           <p className="text-muted">
             It opens like any other app, works without internet, and your phone is less likely to clear your scores.
           </p>
           {install ? (
-            <button type="button" className="btn bg-action text-on-action" onClick={install}>Add to home screen</button>
+            <button type="button" className="btn bg-action" onClick={install}>Add to home screen</button>
           ) : (
             <ul className="list-disc space-y-1 pl-5">
               <li>iPhone: in Safari, tap Share, then Add to Home Screen.</li>

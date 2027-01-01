@@ -43,9 +43,9 @@ export default function History() {
                 <Link
                   href={`/match/?id=${match.id}`}
                   style={{ borderColor: data.players.find((p) => p.id === winners[0])?.colour }}
-                  className="block rounded-2xl border-3 bg-surface p-4"
+                  className="card block border-4 p-4"
                 >
-                  <span className="block truncate text-xl font-bold">{winners.map(name).join(", ")} won {game.rules.name}</span>
+                  <span className="block truncate font-display text-xl">{winners.map(name).join(", ")} won {game.rules.name}</span>
                   <span className="block">{ranked.map((id) => `${name(id)} ${totals[id]}`).join(", ")}</span>
                   <span className="block text-sm text-muted">{dateFormat.format(new Date(match.finishedAt!))}</span>
                 </Link>

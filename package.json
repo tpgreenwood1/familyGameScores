@@ -11,7 +11,10 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/fredoka": "^6.0.1",
     "@fontsource-variable/lexend": "^6.0.3",
+    "@fontsource/lilita-one": "^6.0.0",
+    "@fontsource/titan-one": "^6.0.1",
     "dexie": "^4.4.7",
     "next": "^16.5.3",
     "react": "^19.3.1",

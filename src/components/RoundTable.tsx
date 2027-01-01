@@ -15,10 +15,10 @@ export function RoundTable({
   totals: Record<string, number>;
 }) {
   return (
-    <section>
-      <h2 className="text-lg font-bold">Round by round</h2>
+    <section className="card p-3">
+      <h2 className="font-display text-lg">Round by round</h2>
       <p className="mb-2 text-muted">Tap a score to change it.</p>
-      <div className="isolate overflow-x-auto rounded-2xl border-2 border-line bg-surface">
+      <div className="isolate -mx-3 -mb-3 overflow-x-auto rounded-b-[1.25rem]">
         <table className="w-full text-center">
           <thead>
             <tr>

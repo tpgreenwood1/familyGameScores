@@ -22,11 +22,11 @@ Players Add, rename, pick a colour, remove
 Scoreboard Players with totals and progress to 200, leader highlighted, round number, whose deal, round-by-round table, Undo
 Round entry Large keypad, Bust and Flip 7 buttons, moves to the next player automatically; Save round when all are in
 Winner Winner, final standings, Rematch and Home
-History and settings Finished games; export and import a backup
+History and settings Finished games; choose a theme; export and import a backup
 • Rounds can be entered in any player order, and tapping a past score edits it.
 • The deal starts with the first player chosen and moves along each round.
 • Keep the screen awake during a game where the browser supports it.
-• Big type, high contrast, light and dark, and simple enough for children to use.
+• Big type, high contrast, three themes to choose from, and simple enough for children to use.
 Flip 7 rules
 The game ends after a complete round in which someone has reached 200, and the highest total wins. The first player past 200 does not necessarily win.
 Rule App behaviour

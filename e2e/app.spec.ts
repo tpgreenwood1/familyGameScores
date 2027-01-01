@@ -161,6 +161,21 @@ test("an unfinished game can be deleted from the home screen", async ({ page }) 
   await expect(resume).toContainText("Ann, Bob, Cat");
 });
 
+test("starts in Space race, and a theme chosen in settings is remembered", async ({ page }) => {
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  await page.goto("/settings/");
+  expect(await theme()).toBe("space");
+  await expect(page.getByLabel("Space race")).toBeChecked();
+
+  await page.getByText("Sky world").click();
+  expect(await theme()).toBe("sky");
+  await page.goto("/");
+  expect(await theme()).toBe("sky");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#4CC4FF");
+  await page.goto("/settings/");
+  await expect(page.getByLabel("Sky world")).toBeChecked();
+});
+
 test("works offline after the first visit", async ({ page, context }) => {
   await page.goto("/");
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -238,9 +253,9 @@ test("the card calculator works out the score and switches Flip 7 on", async ({ 
   await expect(button(page, "7")).toBeDisabled();
 });
 
-for (const colorScheme of ["light", "dark"] as const) {
-  test(`fits a 375 px screen with 44 px tap targets (${colorScheme})`, async ({ page }, info) => {
-    await page.emulateMedia({ colorScheme });
+for (const theme of ["space", "sky", "show"]) {
+  test(`fits a 375 px screen with 44 px tap targets (${theme})`, async ({ page }, info) => {
+    await page.addInitScript((id) => localStorage.setItem("theme", id), theme);
     const check = async (name: string) => {
       await page.waitForTimeout(600); // let the progress bars settle for the picture
       await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true });

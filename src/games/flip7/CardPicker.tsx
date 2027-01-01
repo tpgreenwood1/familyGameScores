@@ -71,8 +71,8 @@ function Card({
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
-      className={`h-16 rounded-xl border-2 text-2xl font-bold disabled:opacity-40 ${wide ? "col-span-2" : ""} ${
-        on ? "border-navy bg-flip text-navy" : "border-line bg-surface"
+      className={`card h-16 rounded-xl border-2 font-display text-2xl disabled:opacity-40 ${wide ? "col-span-2" : ""} ${
+        on ? "border-navy bg-flip text-navy" : "border-line"
       }`}
     >
       {children}
