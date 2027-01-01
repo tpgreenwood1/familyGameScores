@@ -36,7 +36,7 @@ export default function Settings() {
 
   return (
     <Screen title="Settings" back={{ href: "/", label: "Back to home" }}>
-      <section className="flex flex-col gap-3 rounded-2xl bg-surface p-4">
+      <section className="flex flex-col gap-3 rounded-2xl border-2 border-line bg-surface p-4">
         <h2 className="text-xl font-bold">Backup</h2>
         <p className="text-muted">
           Players and games are saved only on this phone. Export a file to keep a copy or move to another phone.
@@ -59,7 +59,7 @@ export default function Settings() {
       </section>
 
       {!installed && (
-        <section id="install" className="flex flex-col gap-3 rounded-2xl bg-surface p-4">
+        <section id="install" className="flex flex-col gap-3 rounded-2xl border-2 border-line bg-surface p-4">
           <h2 className="text-xl font-bold">Add to home screen</h2>
           <p className="text-muted">
             It opens like any other app, works without internet, and your phone is less likely to clear your scores.

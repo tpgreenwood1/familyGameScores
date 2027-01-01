@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Screen } from "@/components/Screen";
 import { repository } from "@/data";
 import { findGame, games } from "@/games/registry";
@@ -10,6 +11,7 @@ import { useIsInstalled } from "@/lib/device";
 export default function Home() {
   const [unfinished, setUnfinished] = useState<Match[]>([]);
   const [players, setPlayers] = useState<Player[]>([]);
+  const [deleting, setDeleting] = useState<Match | null>(null);
   const installed = useIsInstalled();
 
   useEffect(() => {
@@ -26,23 +28,37 @@ export default function Home() {
   const names = (match: Match) =>
     match.playerIds.map((id) => players.find((p) => p.id === id)?.name).join(", ");
 
+  async function remove(match: Match) {
+    await repository.matches.delete(match.id);
+    setUnfinished((all) => all.filter((m) => m.id !== match.id));
+    setDeleting(null);
+  }
+
   return (
-    <Screen title="Family Scorekeeper">
+    <Screen title="Family Scorekeeper" tallBand>
       {unfinished.map((match) => (
-        <Link
-          key={match.id}
-          href={`/match/?id=${match.id}`}
-          className="flex items-center gap-3 rounded-2xl bg-action p-4 text-on-action"
-        >
-          <span className="min-w-0 flex-1">
-            <span className="block text-xl font-bold">Resume game</span>
-            <span className="block truncate">{names(match)}</span>
-          </span>
-          <span className="shrink-0 text-right">
-            <span className="block">{findGame(match.gameId)?.rules.name}</span>
-            <span className="block">Round {match.rounds.length + 1}</span>
-          </span>
-        </Link>
+        <div key={match.id} className="flex items-center rounded-2xl border-2 border-line bg-surface pr-1">
+          <Link href={`/match/?id=${match.id}`} className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl py-4 pr-2 pl-4">
+            <span className="min-w-0 flex-1">
+              <span className="block text-xl font-bold">Resume game</span>
+              <span className="block truncate">{names(match)}</span>
+            </span>
+            <span className="shrink-0 text-right">
+              <span className="block">{findGame(match.gameId)?.rules.name}</span>
+              <span className="block">Round {match.rounds.length + 1}</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            aria-label={`Delete game with ${names(match)}`}
+            onClick={() => setDeleting(match)}
+            className="grid size-12 shrink-0 place-items-center rounded-full text-muted hover:text-danger"
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />
+            </svg>
+          </button>
+        </div>
       ))}
 
       {games.map(({ rules, tagline, tileColour, TileArt }) => (
@@ -71,6 +87,18 @@ export default function Home() {
             add this app to your home screen
           </Link>
         </p>
+      )}
+
+      {deleting && (
+        <ConfirmDialog
+          title="Delete this game?"
+          confirmLabel="Delete game"
+          cancelLabel="Keep game"
+          onConfirm={() => void remove(deleting)}
+          onCancel={() => setDeleting(null)}
+        >
+          The game with {names(deleting)} will be removed for good. Players are kept.
+        </ConfirmDialog>
       )}
     </Screen>
   );

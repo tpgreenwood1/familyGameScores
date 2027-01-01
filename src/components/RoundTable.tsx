@@ -18,7 +18,7 @@ export function RoundTable({
     <section>
       <h2 className="text-lg font-bold">Round by round</h2>
       <p className="mb-2 text-muted">Tap a score to change it.</p>
-      <div className="isolate overflow-x-auto rounded-2xl bg-surface">
+      <div className="isolate overflow-x-auto rounded-2xl border-2 border-line bg-surface">
         <table className="w-full text-center">
           <thead>
             <tr>
@@ -45,7 +45,7 @@ export function RoundTable({
                       <Link
                         href={`/match/?id=${match.id}&round=${i + 1}&player=${p.id}`}
                         aria-label={`Round ${i + 1}, ${p.name}: ${label}. Change`}
-                        className="grid min-h-12 place-items-center text-lg -outline-offset-2 hover:bg-page"
+                        className="grid min-h-12 place-items-center text-lg -outline-offset-2 hover:bg-line"
                       >
                         <span className={special ? "rounded-md bg-flip px-2 font-bold text-navy" : ""}>{text}</span>
                       </Link>

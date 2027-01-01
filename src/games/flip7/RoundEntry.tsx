@@ -199,7 +199,7 @@ function Key({ onClick, label, children }: { onClick: () => void; label?: string
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid h-[clamp(2.75rem,8dvh,3.75rem)] place-items-center rounded-xl bg-surface text-3xl font-semibold hover:bg-line active:bg-line"
+      className="grid h-[clamp(2.75rem,8dvh,3.75rem)] place-items-center rounded-xl border-2 border-line bg-surface text-3xl font-semibold hover:bg-line active:bg-line"
     >
       {children}
     </button>

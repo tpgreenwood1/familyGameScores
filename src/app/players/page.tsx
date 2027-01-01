@@ -30,7 +30,7 @@ export default function Players() {
           {players.length === 0 && <p className="text-muted">Players you add are saved for every game.</p>}
           <ul className="flex flex-col gap-3">
             {players.map((p) => (
-              <li key={p.id} className="rounded-2xl bg-surface p-3">
+              <li key={p.id} className="rounded-2xl border-2 border-line bg-surface p-3">
                 {editingId === p.id ? (
                   <EditPlayer player={p} others={players.filter((o) => o.id !== p.id)} onDone={done} />
                 ) : (

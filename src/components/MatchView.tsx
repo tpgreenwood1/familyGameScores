@@ -39,6 +39,7 @@ export function MatchView({ game, match, players, update }: Props) {
     <Screen
       title={winner ? game.rules.name : `Round ${round}`}
       back={{ href: "/", label: "Back to home" }}
+      tallBand
       aside={
         match.rounds.length > 0 && (
           <button
@@ -111,14 +112,22 @@ function Race({ game, match, players, totals }: Omit<Props, "update"> & { totals
           return (
             <li
               key={p.id}
-              style={{ "--player": p.colour, borderColor: p.colour } as React.CSSProperties}
-              className="relative isolate flex min-h-19 items-center gap-3 overflow-hidden rounded-2xl border-3 bg-surface px-4"
+              style={{ "--player": p.colour } as React.CSSProperties}
+              className={`relative isolate flex min-h-19 items-center gap-3 overflow-hidden rounded-2xl border-2 px-4 ${
+                leading ? "race-leading" : "border-line bg-surface"
+              }`}
             >
               <span
                 className="race-fill absolute inset-0 -z-10"
                 style={{ transform: `scaleX(${Math.min(total / game.target, 1)})` }}
               />
-              {leading && <Crown />}
+              <span
+                aria-hidden="true"
+                style={leading ? undefined : { backgroundColor: p.colour }}
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl font-extrabold text-navy"
+              >
+                {leading ? <Crown className="size-7" /> : [...p.name][0]?.toUpperCase()}
+              </span>
               <span className="min-w-0 flex-1">
                 <span className={`block truncate text-xl ${leading ? "font-extrabold" : "font-semibold"}`}>{p.name}</span>
                 {notes.length > 0 && <span className="block text-sm">{notes.join(", ")}</span>}
@@ -159,7 +168,7 @@ function Standings({ winner, players, totals, match }: { winner: Player; players
       </section>
       <ol className="flex flex-col gap-2" aria-label="Final standings">
         {ranked.map((p) => (
-          <li key={p.id} className="flex min-h-12 items-center gap-3 rounded-xl bg-surface px-4 text-lg">
+          <li key={p.id} className="flex min-h-12 items-center gap-3 rounded-xl border-2 border-line bg-surface px-4 text-lg">
             <span className="w-5 font-bold">{place(p)}</span>
             <span className="size-5 shrink-0 rounded-full" style={{ backgroundColor: p.colour }} />
             <span className="min-w-0 flex-1 truncate">{p.name}</span>
@@ -175,7 +184,7 @@ function Standings({ winner, players, totals, match }: { winner: Player; players
   );
 }
 
-function Crown({ className = "size-8 shrink-0" }: { className?: string }) {
+function Crown({ className }: { className: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
       <path d="M2.5 7.5l5 4L12 4l4.5 7.5 5-4L19.5 18h-15zM4.5 19.5h15V21h-15z" />

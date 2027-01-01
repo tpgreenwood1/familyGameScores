@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from "dexie";
 import type { Match, Player } from "@/games/types";
+import { currentColour } from "@/lib/colours";
 import { parseBackup, serialiseBackup } from "./backup";
 import type { Repository } from "./repository";
 
@@ -15,7 +16,8 @@ export function createDexieRepository(name = "family-scorekeeper"): Repository {
   return {
     players: {
       async list({ includeArchived = false } = {}) {
-        const players = await db.players.orderBy("createdAt").toArray();
+        const saved = await db.players.orderBy("createdAt").toArray();
+        const players = saved.map((p) => ({ ...p, colour: currentColour(p.colour) }));
         return includeArchived ? players : players.filter((p) => !p.archivedAt);
       },
       async save(player) {

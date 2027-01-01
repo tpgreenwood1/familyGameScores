@@ -137,6 +137,30 @@ test("closing mid-round keeps typed scores, and undo brings a round back", async
   await expect(reopened.getByRole("button", { name: /^Bob/ })).toContainText("12");
 });
 
+test("an unfinished game can be deleted from the home screen", async ({ page }) => {
+  await startGame(page);
+  await playRound(page, [10, 20]);
+  // The last line-up is already chosen, so adding Cat makes three.
+  await page.goto("/new/?game=flip7");
+  await addPlayers(page, ["Cat"]);
+  await button(page, "Start with 3 players").click();
+  await expect(page.getByRole("heading", { name: "Round 1" })).toBeVisible();
+  await page.goto("/");
+  const resume = page.getByRole("link", { name: /Resume game/ });
+  await expect(resume).toHaveCount(2);
+
+  await button(page, "Delete game with Ann, Bob").click();
+  await button(page, "Keep game").click();
+  await expect(resume).toHaveCount(2);
+
+  await button(page, "Delete game with Ann, Bob").click();
+  await button(page, "Delete game").click();
+  await expect(resume).toHaveCount(1);
+  await page.reload();
+  await expect(resume).toHaveCount(1);
+  await expect(resume).toContainText("Ann, Bob, Cat");
+});
+
 test("works offline after the first visit", async ({ page, context }) => {
   await page.goto("/");
   await page.evaluate(() => navigator.serviceWorker.ready);

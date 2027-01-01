@@ -13,36 +13,38 @@
   --color-on-danger: var(--on-danger);
   /* Yellow is kept for Flip 7, so it always means the same thing. */
   --color-flip: #ffd23f;
-  --color-navy: #14213d;
+  --color-navy: #15194a;
+  --color-band: #2b45e8;
 }
 
 :root {
   color-scheme: light dark;
-  --page: #e3ecf7;
+  --page: #ffffff;
   --surface: #ffffff;
-  --ink: #14213d;
-  --muted: #4a5875;
-  --line: #b9c8de;
-  --action: #14213d;
-  --on-action: #ffffff;
+  --ink: #15194a;
+  --muted: #555a85;
+  --line: #d5d8f0;
+  --action: #ff6b4a;
+  --action-edge: #d9482a;
+  --on-action: #15194a;
   --danger: #b3122f;
   --on-danger: #ffffff;
   /* How much of a player's colour shows in their progress bar. */
-  --fill: 100%;
+  --fill: 30%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #0f1a30;
-    --surface: #1c2a47;
-    --ink: #f2f6fd;
-    --muted: #aebbd3;
-    --line: #435578;
-    --action: #f2f6fd;
-    --on-action: #14213d;
+    --page: #111746;
+    --surface: #232c74;
+    --ink: #ffffff;
+    --muted: #c3c9f2;
+    --line: #4a55a8;
+    --action: #ff7a5c;
+    --action-edge: #c4472d;
     --danger: #ff8a9c;
-    --on-danger: #14213d;
-    --fill: 38%;
+    --on-danger: #15194a;
+    --fill: 32%;
   }
 }
 
@@ -66,6 +68,9 @@
     outline: 3px solid var(--ink);
     outline-offset: 2px;
   }
+  header :focus-visible {
+    outline-color: #ffffff;
+  }
 }
 
 @layer components {
@@ -88,8 +93,14 @@
     background: var(--action);
     color: var(--on-action);
     font-size: 1.25rem;
+    box-shadow: 0 4px 0 var(--action-edge);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--action-edge);
   }
   .btn-primary:disabled {
+    box-shadow: none;
     background: var(--line);
     color: var(--ink);
   }
@@ -118,6 +129,15 @@
   .race-fill {
     background: color-mix(in oklab, var(--player) var(--fill), var(--surface));
     transform-origin: left;
+  }
+  /* Only the leader gets a full-colour row, so the eye goes there first. */
+  .race-leading {
+    border-color: var(--player);
+    background: color-mix(in oklab, var(--player) 55%, #ffffff);
+    color: var(--color-navy);
+  }
+  .race-leading .race-fill {
+    background: var(--player);
   }
 }
 

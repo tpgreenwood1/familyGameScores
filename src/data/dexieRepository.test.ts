@@ -30,6 +30,11 @@ describe("repository", () => {
     expect((await repo.players.list({ includeArchived: true })).map((p) => p.id)).toEqual(["ann", "bob"]);
   });
 
+  it("shows players saved with an old colour in its replacement", async () => {
+    await repo.players.save({ ...player("cat", "3"), colour: "#5BB5FF" });
+    expect((await repo.players.list()).map((p) => p.colour)).toEqual(["#fff", "#fff", "#36A2FF"]);
+  });
+
   it("lists matches newest first, and deletes", async () => {
     await repo.matches.save(match("old", "1"));
     await repo.matches.save(match("new", "2"));
