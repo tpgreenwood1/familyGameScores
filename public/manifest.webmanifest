@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Family Scorekeeper",
+  "short_name": "Scores",
+  "description": "Keep score for family games. Works offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E3ECF7",
+  "theme_color": "#E3ECF7",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

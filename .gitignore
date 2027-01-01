@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test output
+test-results/
+playwright-report/
+
+# Written by `next dev`
+AGENTS.md
+
+# Local settings and secrets
+.env*
+.vercel/
+.claude/settings.local.json
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
